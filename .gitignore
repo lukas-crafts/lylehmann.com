@@ -39,3 +39,14 @@ WARP.md
 
 # Playwright MCP
 .playwright-mcp
+# mani #
+# mani #
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+playwright-report/
+test-results/
+playwright-junit.xml
+*.xmp
