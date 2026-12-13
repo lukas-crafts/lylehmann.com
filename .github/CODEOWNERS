@@ -1,0 +1,22 @@
+# Code owners for lukas-crafts/lylehmann.com
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners for the entire repository
+* @lukas-crafts
+
+# Source code
+/src/** @lukas-crafts
+
+# Configuration files
+/*.json @lukas-crafts
+/*.ts @lukas-crafts
+/*.js @lukas-crafts
+/*.yaml @lukas-crafts
+/*.yml @lukas-crafts
+
+# Documentation
+/*.md @lukas-crafts
+/docs/** @lukas-crafts
+
+# CI/CD workflows
+/.github/workflows/** @lukas-crafts
