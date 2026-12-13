@@ -1,4 +1,5 @@
 [tools]
+rumdl = "latest"
 bun = "latest"
 node = "lts"
 hk = "latest"

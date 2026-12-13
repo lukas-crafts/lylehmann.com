@@ -6,9 +6,14 @@ local typecheckStep = new Step {
   check = "tsgo --noEmit"
 }
 
+local prettierNonMd = (Builtins.prettier) {
+  exclude = List("*.md")
+}
+
 local preCommitSteps = new Mapping {
   ["biome"] = Builtins.biome
-  ["prettier"] = Builtins.prettier
+  ["rumdl"] = Builtins.rumdl
+  ["prettier"] = prettierNonMd
 }
 
 local prePushSteps = new Mapping {
@@ -18,7 +23,8 @@ local prePushSteps = new Mapping {
 
 local allSteps = new Mapping {
   ["biome"] = Builtins.biome
-  ["prettier"] = Builtins.prettier
+  ["rumdl"] = Builtins.rumdl
+  ["prettier"] = prettierNonMd
   ["typecheck"] = typecheckStep
   ["astro"] = Builtins.astro
 }
