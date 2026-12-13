@@ -50,3 +50,4 @@ playwright-report/
 test-results/
 playwright-junit.xml
 *.xmp
+.ralph-tui/
