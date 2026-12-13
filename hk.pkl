@@ -1,13 +1,26 @@
 amends "hk:/Config.pkl"
 import "hk:/Builtins.pkl"
 
+local typecheckStep = new Step {
+  glob = List("*.ts", "*.tsx")
+  check = "tsgo --noEmit"
+}
+
 local preCommitSteps = new Mapping {
   ["biome"] = Builtins.biome
   ["prettier"] = Builtins.prettier
 }
 
 local prePushSteps = new Mapping {
-  ["tsc"] = Builtins.tsc
+  ["typecheck"] = typecheckStep
+  ["astro"] = Builtins.astro
+}
+
+local allSteps = new Mapping {
+  ["biome"] = Builtins.biome
+  ["prettier"] = Builtins.prettier
+  ["typecheck"] = typecheckStep
+  ["astro"] = Builtins.astro
 }
 
 hooks {
@@ -18,5 +31,12 @@ hooks {
   }
   ["pre-push"] {
     steps = prePushSteps
+  }
+  ["check"] {
+    steps = allSteps
+  }
+  ["fix"] {
+    fix = true
+    steps = preCommitSteps
   }
 }

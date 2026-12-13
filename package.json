@@ -18,7 +18,8 @@
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
     "gitagent": "gitagent info -d .agent",
-    "release": "semantic-release"
+    "release": "semantic-release",
+    "type-check": "tsgo --noEmit"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.3",
@@ -57,6 +58,7 @@
     "@types/js-yaml": "^4.0.9",
     "@types/lodash.merge": "^4.6.9",
     "@types/node": "^25.6.0",
+    "@typescript/native-preview": "^7.0.0-dev.20260707.2",
     "commitlint": "^20.5.3",
     "jsdom": "^29.0.2",
     "patch-package": "^8.0.1",
