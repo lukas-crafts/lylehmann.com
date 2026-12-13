@@ -3,10 +3,16 @@ import "hk:/Builtins.pkl"
 
 local typecheckStep = new Step {
   glob = List("*.ts", "*.tsx")
-  check = "tsgo --noEmit"
+  check = "bunx tsgo --noEmit"
+}
+
+local astroStep = (Builtins.astro) {
+  check = "bunx astro check {{files}}"
 }
 
 local prettierNonMd = (Builtins.prettier) {
+  check = "bunx prettier --check {{files}}"
+  fix = "bunx prettier --write {{files}}"
   exclude = List("*.md")
 }
 
@@ -18,7 +24,7 @@ local preCommitSteps = new Mapping {
 
 local prePushSteps = new Mapping {
   ["typecheck"] = typecheckStep
-  ["astro"] = Builtins.astro
+  ["astro"] = astroStep
 }
 
 local allSteps = new Mapping {
@@ -26,7 +32,7 @@ local allSteps = new Mapping {
   ["rumdl"] = Builtins.rumdl
   ["prettier"] = prettierNonMd
   ["typecheck"] = typecheckStep
-  ["astro"] = Builtins.astro
+  ["astro"] = astroStep
 }
 
 hooks {
