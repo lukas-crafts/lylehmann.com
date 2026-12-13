@@ -1,0 +1,22 @@
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+local preCommitSteps = new Mapping {
+  ["biome"] = Builtins.biome
+  ["prettier"] = Builtins.prettier
+}
+
+local prePushSteps = new Mapping {
+  ["tsc"] = Builtins.tsc
+}
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+    steps = preCommitSteps
+  }
+  ["pre-push"] {
+    steps = prePushSteps
+  }
+}

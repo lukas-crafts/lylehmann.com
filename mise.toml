@@ -1,0 +1,29 @@
+[tools]
+bun = "latest"
+node = "lts"
+hk = "latest"
+
+[deps.bun]
+auto = true
+
+[env]
+_.path = ["node_modules/.bin"]
+
+[hooks]
+enter = "test -d .git && ! git config --local --get hook.hk-pre-commit.command >/dev/null && hk install || true"
+
+[tasks.dev]
+description = "Entwicklungsserver starten"
+run = "bun run dev"
+
+[tasks.lint]
+description = "Alle Linter und Formatter via hk prüfen"
+run = "hk check"
+
+[tasks.fix]
+description = "Linter- und Formatter-Fixes anwenden"
+run = "hk fix"
+
+[tasks.test]
+description = "Test-Suite ausführen"
+run = "bun test"
