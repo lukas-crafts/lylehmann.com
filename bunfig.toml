@@ -1,0 +1,4 @@
+[test]
+
+# Exclude Playwright E2E tests from Bun's test runner
+exclude = ["tests/**", "node_modules/**", ".cache/**"]

@@ -10,6 +10,7 @@ import {
 } from "@shikijs/transformers";
 import tailwind from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
+import { visualizer } from "rollup-plugin-visualizer";
 import { remarkReadingTime } from "./src/utils/remark-reading-time";
 
 export default defineConfig({
@@ -72,7 +73,15 @@ export default defineConfig({
 
   vite: {
     // biome-ignore lint/suspicious/noExplicitAny: tailwind() returns vite 8 Plugin[] but Astro bundles vite 7 — cross-version type mismatch
-    plugins: tailwind() as any,
+    plugins: [
+      tailwind() as any,
+      visualizer({
+        filename: "dist/stats.html",
+        open: false,
+        gzipSize: true,
+        brotliSize: true,
+      }),
+    ],
     resolve: {
       alias: {
         fs: "node:fs",
