@@ -1,0 +1,63 @@
+[tools]
+rumdl = "latest"
+bun = "latest"
+node = "22"
+hk = "latest"
+
+[deps.bun]
+auto = true
+
+[env]
+_.path = ["node_modules/.bin"]
+_.file = ".env"
+
+[hooks]
+enter = "test -d .git && ! git config --local --get hook.hk-pre-commit.command >/dev/null && hk install || true"
+
+[tasks.dev]
+description = "Entwicklungsserver starten"
+run = "bun run dev"
+
+[tasks.build]
+description = "Produktions-Build erstellen"
+run = "bun run build"
+
+[tasks.preview]
+description = "Erstellten Build in der Vorschau starten"
+run = "bun run preview"
+
+[tasks."check:types"]
+description = "Astro-Typprüfung ausführen"
+run = "astro check"
+
+[tasks."check:lint"]
+description = "Biome-Linter ausführen"
+run = "biome check"
+
+[tasks."check:test"]
+description = "Tests einmalig ausführen"
+run = "vitest run"
+
+[tasks.lint]
+description = "Alle Linter und Formatter via hk prüfen"
+run = "hk check"
+
+[tasks.fix]
+description = "Linter- und Formatter-Fixes anwenden"
+run = "hk fix"
+
+[tasks.test]
+description = "Test-Suite ausführen"
+run = "bun test"
+
+[tasks."test:watch"]
+description = "Tests im Watch-Modus ausführen"
+run = "vitest"
+
+[tasks.sync]
+description = "Astro-Inhalte synchronisieren"
+run = "bun run sync"
+
+[tasks.release]
+description = "Semantic Release ausführen"
+run = "bun run release"
