@@ -1,13 +1,8 @@
 amends "hk:/Config.pkl"
 import "hk:/Builtins.pkl"
 
-local typecheckStep = new Step {
-  glob = List("*.ts", "*.tsx")
-  check = "bunx tsgo --noEmit"
-}
-
 local astroStep = (Builtins.astro) {
-  check = "bunx astro check {{files}}"
+  check = "bunx astro check"
 }
 
 local prettierNonMd = (Builtins.prettier) {
@@ -23,7 +18,6 @@ local preCommitSteps = new Mapping {
 }
 
 local prePushSteps = new Mapping {
-  ["typecheck"] = typecheckStep
   ["astro"] = astroStep
 }
 
@@ -31,7 +25,6 @@ local allSteps = new Mapping {
   ["biome"] = Builtins.biome
   ["rumdl"] = Builtins.rumdl
   ["prettier"] = prettierNonMd
-  ["typecheck"] = typecheckStep
   ["astro"] = astroStep
 }
 
