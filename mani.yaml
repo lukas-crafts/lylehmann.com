@@ -1,0 +1,16 @@
+projects:
+  lylehmann.com:
+    path: .
+    url: git@github.com:lukas-crafts/lylehmann.com.git
+    worktrees:
+      - path: ../lylehmann.com.worktrees/agents-website-testing-branch
+        branch: agents/website-testing-branch
+      - path: .claude/worktrees/sad-aryabhata
+        branch: fix/github-widget-and-search
+      - path: ../../conductor/workspaces/lylehmann.com/da-nang
+        branch: lukas-crafts/claude-md
+
+tasks:
+  hello:
+    desc: Print Hello World
+    cmd: echo "Hello World"
