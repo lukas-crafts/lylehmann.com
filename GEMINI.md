@@ -3,6 +3,7 @@
 This is a personal website and portfolio built with **Astro 6.x**, utilizing the **AstroWind** template with a strong focus on **accessibility** and performance. It serves as a modern, SEO-friendly, and highly customizable starter for building personal brands or content-heavy sites.
 
 ## Tech Stack
+
 - **Framework:** [Astro](https://astro.build/) (Static Site Generation)
 - **Styling:** [Tailwind CSS 4](https://tailwindcss.com/)
 - **Content:** Markdown & MDX with Content Collections
@@ -12,6 +13,7 @@ This is a personal website and portfolio built with **Astro 6.x**, utilizing the
 - **Monitoring:** Sentry
 
 ## Directory Structure
+
 - `src/pages/`: File-based routing for the website.
 - `src/components/`: Reusable Astro and UI components.
 - `src/layouts/`: Base and page-specific layouts.
@@ -33,6 +35,7 @@ This is a personal website and portfolio built with **Astro 6.x**, utilizing the
 | `bun test` | Run tests via Vitest |
 
 ## Development Conventions
+
 - **Accessibility (a11y):** All UI components should adhere to WCAG AA standards. Use semantic HTML and appropriate ARIA roles.
 - **Path Aliases:** Use the `~` alias to refer to the `src/` directory (e.g., `import Component from '~/components/Component.astro'`).
 - **Styling:** Prefer Tailwind utility classes. Global styles are managed in `src/assets/styles/`.

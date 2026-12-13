@@ -55,19 +55,23 @@ components:
 ---
 
 # Overview
+
 Lukas Yair Lehmann's personal brand identity uses **Tailwind CSS v4** with a dark mode aesthetic.
 
-# Colors
+## Colors
+
 - **Primary:** Emerald `#10b981` - brand accent
 - **Background:** `#09090b` - dark surface (zinc-950)
 - **Foreground:** `#fafafa` - high contrast text (zinc-50)
 - **Muted:** `#a1a1aa` - secondary text (zinc-400)
 - **Border:** `#27272a` - subtle borders (zinc-800)
 
-# Typography
+## Typography
+
 - **Headings:** Outfit (tight tracking, bold weights)
 - **Body:** Inter (readable, accessible)
 
-# Components
+## Components
+
 - **Buttons:** High-contrast (white on dark) or brand-accent (white on emerald)
 - **Cards:** Dark surface with subtle borders
