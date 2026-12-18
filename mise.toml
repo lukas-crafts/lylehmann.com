@@ -4,9 +4,6 @@ bun = "latest"
 node = "22"
 hk = "latest"
 
-[deps.bun]
-auto = true
-
 [env]
 _.path = ["node_modules/.bin"]
 _.file = ".env"
